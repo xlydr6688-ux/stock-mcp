@@ -37,7 +37,11 @@ Add this to your MCP client's `mcpServers` configuration (Claude Desktop, Cursor
 ## 🧰 Tools
 
 | Tool | Parameters | Returns |
-|---|---|---|
+|
+
+[![stock-mcp MCP server](https://glama.ai/mcp/servers/boy-373/stock-mcp/badges/score.svg)](https://glama.ai/mcp/servers/boy-373/stock-mcp)
+
+---|---|---|
 | `query_stock_quote(stock)` | `stock`: stock code (`sh600519`, `SH600519`, `600519`, `000858`) or Chinese name (`贵州茅台`, `宁德时代`). | Name, code, current price, prev close, open, high/low, change amount & percent, direction (涨/跌/平), volume (shares & lots), turnover, update time, data source. |
 | `query_index()` | (none) | The three major A-share indices — 上证指数 / 深证成指 / 创业板指: points, change, open/prev-close/high/low, plus an overall market-trend summary (全面上涨 / 多数下跌 etc.). |
 
