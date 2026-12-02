@@ -18,6 +18,14 @@ class MarketDataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             market_data.query_top_gainers(limit=101)
 
+    def test_top_gainers_rejects_invalid_direction(self):
+        with self.assertRaises(ValueError):
+            market_data.query_top_gainers(direction="sideways")
+
+    def test_history_rejects_bad_dates(self):
+        with self.assertRaises(ValueError):
+            market_data.query_stock_history("600519", "20260230", "20260101")
+
     def test_history_rejects_bad_symbol(self):
         with self.assertRaises(ValueError):
             market_data.query_stock_history("60051", "20260101", "20260131")
