@@ -35,6 +35,9 @@ from stock_server import register
 def _allowed_hosts():
     env = os.environ.get("MCP_ALLOWED_HOSTS", "").strip()
     hosts = [h.strip() for h in env.split(",") if h.strip()]
+    render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+    if render_host:
+        hosts.extend([render_host, f"{render_host}:*"])
     hosts.extend(["127.0.0.1", "127.0.0.1:*", "localhost", "localhost:*", "[::1]:*"])
     return hosts
 

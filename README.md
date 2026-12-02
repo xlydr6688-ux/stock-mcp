@@ -51,6 +51,19 @@ Add this to your MCP client's `mcpServers` configuration (Claude Desktop, Cursor
 - "查一下 300750" → quote for CATL (宁德时代).
 - "今天大盘怎么样？" → the three indices and market trend.
 
+## Extended A-share market tools
+
+This fork adds optional tools backed by AkShare / Eastmoney public data endpoints:
+
+- `market_overview()`: breadth, approximate limit-up/down counts, and turnover.
+- `market_all(page, page_size, sort_by)`: paginated Shanghai, Shenzhen, and Beijing A-share snapshot (maximum 200 rows per page).
+- `top_gainers(limit, direction)`: gainers or losers ranking.
+- `top_amount(limit)`: turnover ranking.
+- `sector_rank(sector_type, limit)`: industry or concept board ranking.
+- `stock_history(symbol, start_date, end_date, period, adjust)`: daily/weekly/monthly history.
+
+A short in-process cache reduces repeated upstream requests. Responses include source and retrieval time; outside trading hours the upstream provider may return the latest available snapshot rather than a live tick. Public endpoints can throttle or change without notice. These additions are best-effort and do not provide guaranteed exchange-grade real-time data. The original Tencent/Sina quote and index tools remain available.
+
 ## 📡 Data sources
 
 - **Primary**: Tencent Finance real-time quote endpoint (`qt.gtimg.cn`) — free public interface, GBK encoded, no key.

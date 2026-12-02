@@ -620,4 +620,12 @@ def register():
         """
         return _query_index()
 
+    # Optional extended market-data tools; original Tencent/Sina tools remain intact.
+    try:
+        from market_data import register_market_tools
+        register_market_tools(mcp)
+    except Exception as exc:
+        # Keep original quote/index tools available if optional module cannot load.
+        print(f"扩展行情工具未注册：{exc}")
+
     return "/stock-mcp", mcp
