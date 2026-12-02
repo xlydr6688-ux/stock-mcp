@@ -1,2 +1,2 @@
 fastmcp>=2.0.0
-uvicorn>=0.30.0
+uvicorn>=0.30.0\nakshare>=1.16.0\n
